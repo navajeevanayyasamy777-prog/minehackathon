@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h2>Admin Panel</h2>
+    
+    <!-- Statistics -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Total Equipment</h3>
+            <p class="stat-number">{{ stats.total_equipment }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Available</h3>
+            <p class="stat-number">{{ stats.available_equipment }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Rented</h3>
+            <p class="stat-number">{{ stats.rented_equipment }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Total Revenue</h3>
+            <p class="stat-number">${{ "%.2f"|format(stats.total_revenue) }}</p>
+        </div>
+    </div>
+
+    <!-- Add New Equipment -->
+    <div class="admin-section">
+        <h3>Add New Equipment</h3>
+        <form method="POST" action="{{ url_for('add_equipment') }}" class="add-equipment-form">
+            <div class="form-row">
+                <input type="text" name="name" placeholder="Equipment Name" required>
+                <input type="text" name="category" placeholder="Category" required>
+                <input type="number" name="daily_rate" step="0.01" placeholder="Daily Rate" required>
+                <button type="submit" class="btn btn-primary">Add Equipment</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Equipment List -->
+    <div class="admin-section">
+        <h3>All Equipment</h3>
+        <div class="equipment-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Daily Rate</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in equipment %}
+                        <tr>
+                            <td>{{ item.name }}</td>
+                            <td>{{ item.category }}</td>
+                            <td>${{ "%.2f"|format(item.daily_rate) }}</td>
+                            <td>
+                                <span class="status {% if item.available %}available{% else %}rented{% endif %}">
+                                    {{ 'Available' if item.available else 'Rented' }}
+                                </span>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h2>My Current Rentals</h2>
+    
+    {% if rentals %}
+        <div class="rentals-list">
+            {% for rental in rentals %}
+                <div class="rental-card {% if rental.is_overdue %}overdue{% endif %}">
+                    <h3>{{ rental.equipment_name }}</h3>
+                    <div class="rental-details">
+                        <p><strong>Customer:</strong> {{ rental.customer_name }}</p>
+                        <p><strong>Rented:</strong> {{ rental.rental_date.strftime('%Y-%m-%d') }}</p>
+                        <p><strong>Due:</strong> {{ rental.due_date.strftime('%Y-%m-%d') }}</p>
+                        <p><strong>Total Charge:</strong> ${{ "%.2f"|format(rental.total_charge) }}</p>
+                        
+                        {% if rental.is_overdue %}
+                            <p class="overdue-notice">OVERDUE by {{ rental.days_overdue }} days!</p>
+                        {% endif %}
+                    </div>
+                    <a href="{{ url_for('return_equipment', rental_id=rental._id) }}" class="btn btn-success">Return Equipment</a>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="no-rentals">You have no current rentals.</p>
+        <a href="{{ url_for('home') }}" class="btn btn-primary">Rent Equipment</a>
+    {% endif %}
+</div>
+{% endblock %}
